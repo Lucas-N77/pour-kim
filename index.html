@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="media/sceau.png">
 <link rel="preload" href="polices/aurore.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<noscript><style>#boite{display:block;position:static}.feuille[hidden]{display:block!important}</style></noscript>
+<noscript><style>#boite{display:block;position:static}.feuille[hidden],.film[hidden]{display:block!important}</style></noscript>
 </head>
 <body data-etape="0" data-vue="lettres" data-rep="">
 
@@ -112,14 +112,30 @@
     <div class="suite"><button class="bouton" type="button" data-monter>Monter au 2e étage</button></div>
   </article>
 
-  <article class="feuille" id="lettre-3" hidden>
-    <p class="lieu">2<sup>e</sup> étage</p>
-    <h2 tabindex="-1">19&nbsp;h&nbsp;06</h2>
-    <p>Samedi 26 septembre. On est au deuxième étage, et il y a tout Paris derrière nous.</p>
-    <figure class="tirage large"><button class="photo" id="cadre-video" type="button" aria-label="Vidéo : Kim et Melvin se regardent. Lire ou mettre en pause"><video id="regard" data-src="media/regard.mp4" poster="media/regard.jpg" width="1280" height="720" muted loop playsinline preload="none"></video><span id="lecture" hidden>Lire la vidéo</span></button><figcaption>Regarde bien.</figcaption></figure>
-    <p>À un moment, nos regards se croisent. Toi, tu te retournes vers la caméra. Moi, je continue de te regarder.</p>
-    <p>C’est mon moment préféré. Et cette journée, c’est l’une des plus belles de ma vie.</p>
-    <div class="suite"><button class="bouton" type="button" data-monter>Prendre l’ascenseur</button></div>
+  <!-- Le film du 2e étage. data-de et data-a : à quelle seconde la phrase apparaît et disparaît. -->
+  <article class="film" id="lettre-3" data-phase="carton" hidden>
+    <canvas id="ambiance" width="32" height="18" aria-hidden="true"></canvas>
+    <button class="ecran" id="ecran" type="button" aria-label="Vidéo : Kim et Melvin au deuxième étage de la tour Eiffel. Lire ou mettre en pause"><video id="regard" data-src="media/film.mp4" poster="media/film.jpg" width="1600" height="900" muted playsinline preload="none"></video></button>
+    <div class="carton">
+      <h2 tabindex="-1">Samedi 26 septembre</h2>
+      <p>Deuxième étage, tout Paris derrière nous.</p>
+      <p class="tourner">Tourne ton téléphone, c’est plus beau en grand.</p>
+    </div>
+    <div class="sous-titres">
+      <p data-de="0.4" data-a="2.7">Toi, tu joues avec la caméra.</p>
+      <p data-de="3.1" data-a="5.4">Et là, nos regards se croisent.</p>
+      <p data-de="5.7" data-a="8.7">Tu te retournes. Moi, je continue de te regarder.</p>
+      <p data-de="9.1" data-a="10.4">Encore.</p>
+      <p data-de="11.8" data-a="13">Et encore.</p>
+    </div>
+    <div class="generique">
+      <p class="fort">C’est mon moment préféré.</p>
+      <p>Et cette journée, c’est l’une des plus belles de ma vie.</p>
+      <button class="bouton" type="button" data-monter>Prendre l’ascenseur</button>
+      <button class="lien" id="revoir" type="button">Revoir la vidéo</button>
+    </div>
+    <button class="bouton" id="lecture" type="button" hidden>Lire la vidéo</button>
+    <button class="discret" id="son" type="button">Activer le son</button>
   </article>
 
   <article class="feuille" id="lettre-4" hidden>

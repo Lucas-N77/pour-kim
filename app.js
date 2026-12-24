@@ -139,13 +139,42 @@
   let courant = 0, occupe = false;
   const feuille = n => $("#lettre-" + n);
 
+  /* Le film : un carton, la vidéo avec ses sous-titres, puis les derniers mots */
+  const film = $("#lettre-3"), son = $("#son"), lumiere = $("#ambiance").getContext("2d");
+  const repliques = $$(".sous-titres p", film).map(p => ({ p, de: +p.dataset.de, a: +p.dataset.a }));
+  let seance = 0;
   async function jouer() {
     lecture.hidden = true;
-    try { await video.play(); } catch { lecture.hidden = false; }
+    try { await video.play(); } catch (e) { if (e.name !== "AbortError") lecture.hidden = false; }
   }
-  $("#cadre-video").addEventListener("click", () => {
+  async function projeter() {
+    const moi = ++seance;
+    film.dataset.phase = "carton"; film.classList.remove("pres"); repliques.forEach(q => q.p.classList.remove("actif"));
+    video.pause(); video.currentTime = 0; lecture.hidden = true;
+    await pause(calme ? 0 : 3400);
+    if (moi !== seance) return;
+    if (calme) { film.dataset.phase = "film"; lecture.hidden = false; } else jouer();
+  }
+  function suivre() {
+    if (video.paused || video.ended) return;
+    const t = video.currentTime;
+    repliques.forEach(q => q.p.classList.toggle("actif", t >= q.de && t < q.a));
+    film.classList.toggle("pres", t > 2.9 && t < 5.6);
+    if (!calme) lumiere.drawImage(video, 0, 0, 32, 18);
+    requestAnimationFrame(suivre);
+  }
+  video.addEventListener("playing", () => { film.dataset.phase = "film"; requestAnimationFrame(suivre); });
+  video.addEventListener("ended", () => {
+    film.dataset.phase = "fin"; repliques.forEach(q => q.p.classList.remove("actif"));
+    setTimeout(() => { if (boite.open && film.dataset.phase === "fin") $("[data-monter]", film).focus({ preventScroll: true }); }, 700);
+  });
+  $("#ecran").addEventListener("click", () => {
+    if (film.dataset.phase !== "film") return;
     if (video.paused) jouer(); else { video.pause(); lecture.hidden = false; }
   });
+  lecture.addEventListener("click", jouer);
+  $("#revoir").addEventListener("click", projeter);
+  son.addEventListener("click", () => { video.muted = !video.muted; son.textContent = video.muted ? "Activer le son" : "Couper le son"; });
 
   // charge les images de la prochaine lettre pendant qu'elle lit la précédente
   function preparer(n) {
@@ -163,9 +192,10 @@
       return;
     }
     occupe = true; courant = n; annonce.textContent = "";
-    $$(".feuille").forEach(x => { x.hidden = x.id !== "lettre-" + n; });
+    $$(".feuille, .film").forEach(x => { x.hidden = x.id !== "lettre-" + n; });
     const page = feuille(n);
     preparer(n);
+    if (n === 3) film.dataset.phase = "noir";
     document.body.dataset.lecture = ""; boite.showModal(); boite.scrollTop = 0;
     if (!calme) {
       pli.style.display = "block";
@@ -176,14 +206,16 @@
       sceau.animate([{ transform: "none", opacity: 1 }, { transform: "scale(1.18)", opacity: 0 }], { duration: 240, delay: 120, fill: "both", easing: "ease-in" });
       await rabat.animate([{ transform: "rotateX(0deg)" }, { transform: "rotateX(180deg)" }], { duration: 420, delay: 260, fill: "both", easing: "cubic-bezier(.45,0,.3,1)" }).finished;
       pli.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(45vh)", opacity: 0 }], { duration: 480, delay: 120, fill: "both", easing: "ease-in" });
-      await page.animate([{ transform: "translateY(24vh) scale(.62)", opacity: 0 }, { opacity: 1, offset: .35 }, { transform: "none", opacity: 1 }], { duration: 640, easing: "cubic-bezier(.2,.75,.25,1)" }).finished;
+      const entree = n === 3 ? [{ opacity: 0 }, { opacity: 1 }]
+        : [{ transform: "translateY(24vh) scale(.62)", opacity: 0 }, { opacity: 1, offset: .35 }, { transform: "none", opacity: 1 }];
+      await page.animate(entree, { duration: n === 3 ? 900 : 640, easing: "cubic-bezier(.2,.75,.25,1)" }).finished;
       page.style.opacity = "";
       pli.style.display = "none";
       [pli, rabat, sceau].forEach(x => x.getAnimations().forEach(y => y.cancel()));
     }
     preparer(n + 1);
+    if (n === 3) { projeter(); await pause(60); }
     $("h2", page).focus({ preventScroll: true });
-    if (n === 3) { if (calme) lecture.hidden = false; else jouer(); }
     occupe = false;
   }
 
@@ -191,7 +223,7 @@
     if (occupe || !boite.open) return;
     occupe = true;
     const n = courant, nouvelle = lue && n > etat.lu;
-    video.pause();
+    seance++; video.pause();
     if (!calme) await feuille(n).animate([{ transform: "none", opacity: 1 }, { transform: "translateY(6vh)", opacity: 0 }], { duration: 240, easing: "ease-in" }).finished;
     boite.close(); delete document.body.dataset.lecture;
     if (nouvelle) {

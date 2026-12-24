@@ -2,7 +2,7 @@
 @font-face { font-family: "Alegreya Sans"; font-weight: 500; src: url(polices/alegreya-500.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url(polices/alegreya-700.woff2) format("woff2"); font-display: swap; }
 
-/* Les couleurs viennent de vos photos : le ciel de 19 h 06, l'or de la tour, le vert du polo. */
+/* Les couleurs viennent de vos photos : le ciel du soir, l'or de la tour, le vert du polo. */
 :root {
   --or: #ffb53f; --or-clair: #ffe3a8; --ambre: #d8750c; --fer: #59443b;
   --vert: #0b6b49; --vert-vif: #0f8a5e; --cire: #ad1d2a;
@@ -149,21 +149,52 @@ body[data-vue="lettres"]:not([data-rep=""]) #retour { display: inline-block; }
 .feuille .question { font-size: 32px; letter-spacing: -.01em; }
 .tirage { margin: 0 0 32px; position: relative; }
 .tirage .photo { display: block; position: relative; background: #fff; padding: 9px; border-radius: 1px; box-shadow: 0 0 0 1px rgba(30, 40, 90, .1), 0 7px 18px rgba(20, 28, 70, .28); transform: rotate(-1.1deg); }
-.tirage img, .tirage video { display: block; width: 100%; height: auto; background: #cfd8e6; }
+.tirage img { display: block; width: 100%; height: auto; background: #cfd8e6; }
 .tirage figcaption { font-size: 22px; line-height: 32px; position: relative; top: 1px; }
-.tirage.large { margin-left: calc((var(--marge) + 6px) * -1); margin-right: -10px; }
-.tirage.large figcaption { margin-left: calc(var(--marge) + 6px); }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-left: calc((var(--marge) + 4px) * -1); margin-right: -8px; }
 .duo .tirage:nth-child(2) .photo { transform: rotate(1.4deg); }
 .duo figcaption { text-align: center; }
-#cadre-video { width: 100%; border: 0; cursor: pointer; font: inherit; }
-#lecture { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 18px; border-radius: 6px; background: rgba(9, 20, 48, .78); color: #fff; font: 700 18px/1.2 "Alegreya Sans", sans-serif; }
 .suite { display: flex; flex-wrap: wrap; gap: 12px; }
 .suite .bouton { font-family: "Alegreya Sans", "Gill Sans", sans-serif; }
 .bouton.clair { background: #fff; color: var(--marine); box-shadow: 0 0 0 1.5px var(--marine) inset; }
 .bouton.clair:hover { background: #eef1fa; }
 .barre { position: sticky; top: 0; z-index: 3; height: 0; width: min(100% - 16px, 620px); margin: 0 auto; }
-#fermer { position: absolute; right: 0; top: 8px; min-height: 44px; padding: 6px 14px; border: 0; border-radius: 6px; background: rgba(9, 20, 48, .72); color: #fff; font: 700 17px/1.2 "Alegreya Sans", sans-serif; cursor: pointer; }
+#fermer, .discret { min-height: 44px; padding: 6px 14px; border: 0; border-radius: 6px; background: rgba(9, 20, 48, .72); color: #fff; font: 700 17px/1.2 "Alegreya Sans", sans-serif; cursor: pointer; }
+#fermer { position: absolute; right: 0; top: 8px; }
+
+/* ---------- le film du 2e étage ---------- */
+#boite:has(.film:not([hidden])) .barre { width: calc(100% - 16px); }
+.film { --milieu: 42%; --haut-image: 56.25vw; position: absolute; inset: 0; overflow: hidden; background: #000; color: #fff; font: 400 31px/1.3 "Aurore", cursive; word-spacing: -.12em; text-align: center; }
+.film p, .film h2 { margin: 0; }
+#ambiance { position: absolute; left: 50%; top: var(--milieu); width: 130vw; height: calc(var(--haut-image) * 2.1); transform: translate(-50%, -50%); filter: blur(46px) saturate(1.25); opacity: 0; transition: opacity 1.6s; }
+.ecran { position: absolute; left: 50%; top: var(--milieu); transform: translate(-50%, -50%); width: calc(var(--haut-image) * 16 / 9); height: var(--haut-image); padding: 0; border: 0; border-radius: 0; background: none; overflow: hidden; cursor: pointer; opacity: 0; transition: opacity 1.4s; }
+.ecran video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 2.6s cubic-bezier(.3, 0, .3, 1); }
+.film.pres .ecran video { transform: scale(1.07); }
+[data-phase="film"] .ecran { opacity: 1; } [data-phase="film"] #ambiance { opacity: .5; }
+[data-phase="fin"] .ecran { opacity: .26; } [data-phase="fin"] #ambiance { opacity: .22; }
+.carton, .generique { position: absolute; inset: 0; padding: 60px 28px; display: grid; align-content: center; justify-items: center; opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s; }
+.carton { gap: 10px; pointer-events: none; }
+.carton h2 { font: 400 clamp(29px, 9.1vw, 76px)/1.2 "Aurore", cursive; }
+.carton p { font-size: clamp(25px, 5vw, 36px); max-width: 20em; text-wrap: balance; }
+.carton .tourner { display: none; margin-top: 34px; font: 500 17px/1.35 "Alegreya Sans", sans-serif; word-spacing: 0; opacity: .85; }
+[data-phase="carton"] .carton, [data-phase="fin"] .generique { opacity: 1; visibility: visible; }
+.generique { gap: 14px; transition-delay: .5s; }
+.generique p { max-width: 19em; text-wrap: balance; }
+.generique .fort { font-size: clamp(28px, 8.7vw, 60px); line-height: 1.2; }
+.generique .bouton, .generique .lien, #lecture { font-family: "Alegreya Sans", "Gill Sans", sans-serif; word-spacing: 0; }
+.generique .bouton { margin-top: 18px; }
+.sous-titres { position: absolute; left: 24px; right: 24px; top: calc(var(--milieu) + var(--haut-image) / 2 + 22px); pointer-events: none; }
+.sous-titres p { position: absolute; left: 0; right: 0; opacity: 0; transition: opacity .4s; text-wrap: balance; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
+.sous-titres p.actif { opacity: 1; }
+#lecture { position: absolute; left: 50%; top: var(--milieu); transform: translate(-50%, -50%); }
+#son { position: absolute; left: 8px; top: 8px; }
+[data-phase="carton"] #son, [data-phase="fin"] #son { visibility: hidden; }
+@media (orientation: portrait) and (pointer: coarse) { .carton .tourner { display: block; } }
+@media (min-aspect-ratio: 1/1) {
+  .film { --milieu: 50%; --haut-image: min(100vh, 56.25vw); font-size: clamp(28px, 4.4vw, 52px); }
+  .ecran::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .72)); }
+  .sous-titres { top: auto; bottom: max(7vh, 24px); height: 2.6em; } .sous-titres p { bottom: 0; }
+}
 
 @media (min-width: 700px) {
   :root { --bord: 28px; }
@@ -171,11 +202,9 @@ body[data-vue="lettres"]:not([data-rep=""]) #retour { display: inline-block; }
   .etages b { font-size: 21px; } .etages small { font-size: 17px; } .etages svg { width: 54px; height: 40px; }
   .feuille { --marge: 96px; padding-right: 44px; font-size: 27px; }
   .feuille h2 { font-size: 46px; } .feuille .question { font-size: 40px; }
-  .tirage:not(.large) { max-width: 420px; }
+  .tirage { max-width: 420px; }
   .duo .tirage { max-width: none; }
-  .duo, .tirage.large { margin-left: -60px; margin-right: -20px; }
-  .tirage.large figcaption { margin-left: 60px; }
-}
+  .duo,   }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   body[data-etape="6"] .eclats circle:nth-child(3n) { opacity: 0; }
