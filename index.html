@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pour Kim</title>
+<meta name="description" content="Cinq lettres à ouvrir, du parvis au sommet.">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#7fb2dd">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Pour Kim">
+<meta property="og:description" content="Cinq lettres à ouvrir, du parvis au sommet.">
+<meta property="og:url" content="https://lucas-n77.github.io/pour-kim/">
+<meta property="og:image" content="https://lucas-n77.github.io/pour-kim/media/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/sceau.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/sceau.png">
+<link rel="preload" href="polices/aurore.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>#boite{display:block;position:static}.feuille[hidden]{display:block!important}</style></noscript>
+</head>
+<body data-etape="0" data-vue="lettres" data-rep="">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="env" viewBox="0 0 46 34"><rect x="1" y="2" width="44" height="31" rx="2.5" fill="#0b6b49" stroke="#fff" stroke-opacity=".75" stroke-width="1.4"/><path d="M2 32 19 16M44 32 27 16" stroke="#084f36" stroke-width="1.3" fill="none"/><path d="M2 3.5 21.5 20a2.4 2.4 0 0 0 3 0L44 3.5" fill="#118a5f" stroke="#084f36" stroke-width="1.1"/><circle cx="23" cy="19" r="6" fill="#ad1d2a"/><circle cx="23" cy="19" r="3.9" fill="none" stroke="#e88a90" stroke-width=".9"/></symbol>
+  <symbol id="env-ouverte" viewBox="0 0 46 34"><path d="M1.5 9 23-6 44.5 9Z" fill="#084f36" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" stroke-linejoin="round"/><rect x="6" y="-1" width="34" height="24" rx="1" fill="#fdfdfb" stroke="#b9b3dc" stroke-width=".8"/><path d="M10 4.500h26M10 8.500h26M10 12.500h18" stroke="#8f9ac6" stroke-width="1"/><path d="M1 9 23 25 45 9V30.500a2.500 2.500 0 0 1-2.500 2.500h-39A2.500 2.500 0 0 1 1 30.500Z" fill="#0b6b49" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="ciel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas id="ciel-anime" aria-hidden="true"></canvas>
+
+<main class="scene">
+  <svg class="paris" viewBox="0 0 1600 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-10 92V47L-5 37H35L40 47V92ZM11 38v-9h6v9ZM40 92V55L45 45H88L93 55V92ZM60 46v-5h6v5ZM62 46v-6h6v6ZM56 46v-6h6v6ZM93 92V51L98 41H160L165 51V92ZM133 42v-5h6v5ZM165 92V49L170 39H225L230 49V92ZM182 40v-5h6v5ZM179 40v-5h6v5ZM181 40v-9h6v9ZM230 92V55L235 45H265L270 55V92ZM252 46v-9h6v9ZM240 46v-5h6v5ZM249 46v-5h6v5ZM270 92V57L275 47H330L335 57V92ZM308 48v-9h6v9ZM302 48v-5h6v5ZM280 48v-6h6v6ZM335 92V67L340 57H395L400 67V92ZM370 58v-6h6v6ZM347 58v-7h6v7ZM400 92V48L405 38H453L458 48V92ZM443 39v-8h6v8ZM409 39v-5h6v5ZM415 39v-6h6v6ZM458 92V48L463 38H523L528 48V92ZM512 39v-6h6v6ZM528 92V68L533 58H567L572 68V92ZM542 59v-5h6v5ZM572 92V52L577 42H615L620 52V92ZM581 43v-8h6v8ZM620 92V59L625 49H653L658 59V92ZM641 50v-6h6v6ZM644 50v-8h6v8ZM658 92V48L663 38H708L713 48V92ZM696 39v-5h6v5ZM682 39v-8h6v8ZM713 92V52L718 42H762L767 52V92ZM747 43v-9h6v9ZM722 43v-9h6v9ZM741 43v-6h6v6ZM767 92V64L772 54H804L809 64V92ZM795 55v-5h6v5ZM786 55v-5h6v5ZM809 92V65L814 55H858L863 65V92ZM848 56v-5h6v5ZM840 56v-8h6v8ZM831 56v-7h6v7ZM863 92V50L868 40H899L904 50V92ZM885 41v-5h6v5ZM885 41v-8h6v8ZM880 41v-6h6v6ZM904 92V50L909 40H951L956 50V92ZM938 41v-6h6v6ZM936 41v-5h6v5ZM915 41v-7h6v7ZM956 92V52L961 42H1016L1021 52V92ZM981 43v-6h6v6ZM1021 92V59L1026 49H1056L1061 59V92ZM1040 50v-8h6v8ZM1061 92V55L1066 45H1115L1120 55V92ZM1070 46v-5h6v5ZM1092 46v-6h6v6ZM1091 46v-7h6v7ZM1120 92V61L1125 51H1153L1158 61V92ZM1143 52v-8h6v8ZM1133 52v-6h6v6ZM1131 52v-8h6v8ZM1158 92V50L1163 40H1222L1227 50V92ZM1203 41v-6h6v6ZM1169 41v-8h6v8ZM1227 92V58L1232 48H1282L1287 58V92ZM1259 49v-8h6v8ZM1252 49v-7h6v7ZM1262 49v-7h6v7ZM1287 92V47L1292 37H1338L1343 47V92ZM1298 38v-7h6v7ZM1320 38v-9h6v9ZM1311 38v-6h6v6ZM1343 92V53L1348 43H1388L1393 53V92ZM1377 44v-5h6v5ZM1373 44v-8h6v8ZM1393 92V67L1398 57H1438L1443 67V92ZM1402 58v-7h6v7ZM1411 58v-6h6v6ZM1412 58v-8h6v8ZM1443 92V60L1448 50H1476L1481 60V92ZM1459 51v-5h6v5ZM1481 92V58L1486 48H1542L1547 58V92ZM1505 49v-6h6v6ZM1508 49v-7h6v7ZM1547 92V61L1552 51H1604L1609 61V92ZM1558 52v-9h6v9ZM1581 52v-5h6v5ZM1609 92V68L1614 58H1647L1652 68V92ZM1620 59v-5h6v5ZM1626 59v-6h6v6ZM1635 59v-6h6v6Z"/><path class="blanc" d="M-5 37H35l1 2.2H-6ZM10.5 29h7v-1.6h-7ZM45 45H88l1 2.2H44ZM59.5 41h7v-1.6h-7ZM61.5 40h7v-1.6h-7ZM55.5 40h7v-1.6h-7ZM98 41H160l1 2.2H97ZM132.5 37h7v-1.6h-7ZM170 39H225l1 2.2H169ZM181.5 35h7v-1.6h-7ZM178.5 35h7v-1.6h-7ZM180.5 31h7v-1.6h-7ZM235 45H265l1 2.2H234ZM251.5 37h7v-1.6h-7ZM239.5 41h7v-1.6h-7ZM248.5 41h7v-1.6h-7ZM275 47H330l1 2.2H274ZM307.5 39h7v-1.6h-7ZM301.5 43h7v-1.6h-7ZM279.5 42h7v-1.6h-7ZM340 57H395l1 2.2H339ZM369.5 52h7v-1.6h-7ZM346.5 51h7v-1.6h-7ZM405 38H453l1 2.2H404ZM442.5 31h7v-1.6h-7ZM408.5 34h7v-1.6h-7ZM414.5 33h7v-1.6h-7ZM463 38H523l1 2.2H462ZM511.5 33h7v-1.6h-7ZM533 58H567l1 2.2H532ZM541.5 54h7v-1.6h-7ZM577 42H615l1 2.2H576ZM580.5 35h7v-1.6h-7ZM625 49H653l1 2.2H624ZM640.5 44h7v-1.6h-7ZM643.5 42h7v-1.6h-7ZM663 38H708l1 2.2H662ZM695.5 34h7v-1.6h-7ZM681.5 31h7v-1.6h-7ZM718 42H762l1 2.2H717ZM746.5 34h7v-1.6h-7ZM721.5 34h7v-1.6h-7ZM740.5 37h7v-1.6h-7ZM772 54H804l1 2.2H771ZM794.5 50h7v-1.6h-7ZM785.5 50h7v-1.6h-7ZM814 55H858l1 2.2H813ZM847.5 51h7v-1.6h-7ZM839.5 48h7v-1.6h-7ZM830.5 49h7v-1.6h-7ZM868 40H899l1 2.2H867ZM884.5 36h7v-1.6h-7ZM884.5 33h7v-1.6h-7ZM879.5 35h7v-1.6h-7ZM909 40H951l1 2.2H908ZM937.5 35h7v-1.6h-7ZM935.5 36h7v-1.6h-7ZM914.5 34h7v-1.6h-7ZM961 42H1016l1 2.2H960ZM980.5 37h7v-1.6h-7ZM1026 49H1056l1 2.2H1025ZM1039.5 42h7v-1.6h-7ZM1066 45H1115l1 2.2H1065ZM1069.5 41h7v-1.6h-7ZM1091.5 40h7v-1.6h-7ZM1090.5 39h7v-1.6h-7ZM1125 51H1153l1 2.2H1124ZM1142.5 44h7v-1.6h-7ZM1132.5 46h7v-1.6h-7ZM1130.5 44h7v-1.6h-7ZM1163 40H1222l1 2.2H1162ZM1202.5 35h7v-1.6h-7ZM1168.5 33h7v-1.6h-7ZM1232 48H1282l1 2.2H1231ZM1258.5 41h7v-1.6h-7ZM1251.5 42h7v-1.6h-7ZM1261.5 42h7v-1.6h-7ZM1292 37H1338l1 2.2H1291ZM1297.5 31h7v-1.6h-7ZM1319.5 29h7v-1.6h-7ZM1310.5 32h7v-1.6h-7ZM1348 43H1388l1 2.2H1347ZM1376.5 39h7v-1.6h-7ZM1372.5 36h7v-1.6h-7ZM1398 57H1438l1 2.2H1397ZM1401.5 51h7v-1.6h-7ZM1410.5 52h7v-1.6h-7ZM1411.5 50h7v-1.6h-7ZM1448 50H1476l1 2.2H1447ZM1458.5 46h7v-1.6h-7ZM1486 48H1542l1 2.2H1485ZM1504.5 43h7v-1.6h-7ZM1507.5 42h7v-1.6h-7ZM1552 51H1604l1 2.2H1551ZM1557.5 43h7v-1.6h-7ZM1580.5 47h7v-1.6h-7ZM1614 58H1647l1 2.2H1613ZM1619.5 54h7v-1.6h-7ZM1625.5 53h7v-1.6h-7ZM1634.5 53h7v-1.6h-7Z"/><path class="fenetres" d="M7 53h3.4v5h-3.4ZM17 65h3.4v5h-3.4ZM57 73h3.4v5h-3.4ZM77 73h3.4v5h-3.4ZM130 57h3.4v5h-3.4ZM140 57h3.4v5h-3.4ZM120 69h3.4v5h-3.4ZM140 69h3.4v5h-3.4ZM192 55h3.4v5h-3.4ZM202 55h3.4v5h-3.4ZM202 67h3.4v5h-3.4ZM247 73h3.4v5h-3.4ZM307 75h3.4v5h-3.4ZM317 75h3.4v5h-3.4ZM342 73h3.4v5h-3.4ZM352 73h3.4v5h-3.4ZM372 73h3.4v5h-3.4ZM382 73h3.4v5h-3.4ZM362 85h3.4v5h-3.4ZM417 54h3.4v5h-3.4ZM427 54h3.4v5h-3.4ZM475 54h3.4v5h-3.4ZM485 54h3.4v5h-3.4ZM495 54h3.4v5h-3.4ZM505 54h3.4v5h-3.4ZM515 54h3.4v5h-3.4ZM475 66h3.4v5h-3.4ZM495 66h3.4v5h-3.4ZM535 74h3.4v5h-3.4ZM555 74h3.4v5h-3.4ZM589 58h3.4v5h-3.4ZM579 70h3.4v5h-3.4ZM589 70h3.4v5h-3.4ZM599 70h3.4v5h-3.4ZM627 77h3.4v5h-3.4ZM637 77h3.4v5h-3.4ZM675 54h3.4v5h-3.4ZM685 54h3.4v5h-3.4ZM665 66h3.4v5h-3.4ZM685 66h3.4v5h-3.4ZM695 66h3.4v5h-3.4ZM730 58h3.4v5h-3.4ZM740 58h3.4v5h-3.4ZM720 70h3.4v5h-3.4ZM730 70h3.4v5h-3.4ZM740 70h3.4v5h-3.4ZM794 82h3.4v5h-3.4ZM816 71h3.4v5h-3.4ZM826 71h3.4v5h-3.4ZM846 71h3.4v5h-3.4ZM870 68h3.4v5h-3.4ZM880 68h3.4v5h-3.4ZM890 68h3.4v5h-3.4ZM911 68h3.4v5h-3.4ZM963 70h3.4v5h-3.4ZM983 70h3.4v5h-3.4ZM1048 77h3.4v5h-3.4ZM1068 61h3.4v5h-3.4ZM1078 61h3.4v5h-3.4ZM1088 61h3.4v5h-3.4ZM1088 73h3.4v5h-3.4ZM1098 73h3.4v5h-3.4ZM1137 67h3.4v5h-3.4ZM1127 79h3.4v5h-3.4ZM1165 56h3.4v5h-3.4ZM1185 56h3.4v5h-3.4ZM1205 68h3.4v5h-3.4ZM1264 64h3.4v5h-3.4ZM1244 76h3.4v5h-3.4ZM1304 53h3.4v5h-3.4ZM1314 53h3.4v5h-3.4ZM1294 65h3.4v5h-3.4ZM1350 59h3.4v5h-3.4ZM1350 71h3.4v5h-3.4ZM1380 71h3.4v5h-3.4ZM1410 73h3.4v5h-3.4ZM1430 73h3.4v5h-3.4ZM1400 85h3.4v5h-3.4ZM1450 66h3.4v5h-3.4ZM1518 64h3.4v5h-3.4ZM1528 64h3.4v5h-3.4ZM1498 76h3.4v5h-3.4ZM1564 67h3.4v5h-3.4ZM1594 67h3.4v5h-3.4ZM1554 79h3.4v5h-3.4ZM1564 79h3.4v5h-3.4ZM1626 74h3.4v5h-3.4ZM1616 86h3.4v5h-3.4ZM1626 86h3.4v5h-3.4ZM1636 86h3.4v5h-3.4Z"/></svg>
+  <div class="sol" aria-hidden="true"></div>
+  <div class="cadre">
+    <div class="halo" aria-hidden="true"></div>
+    <svg id="tour" viewBox="-70 -335 140 345" role="img" aria-label="La tour Eiffel, qui s’allume un peu plus à chaque lettre"></svg>
+
+    <header class="titre" id="accueil">
+      <h1>Pour Kim</h1>
+      <p>Cinq lettres, du parvis au sommet.</p>
+    </header>
+
+    <!-- Ce qui s'affiche après « Oui » -->
+    <section class="titre fin" id="fin-oui" hidden>
+      <h1 tabindex="-1">À jeudi, Kim</h1>
+      <p>Le 31, rien que toi et moi. <span class="nb">Envoie-moi</span> un message, je m’occupe du reste.</p>
+      <div class="actions">
+        <button class="bouton" type="button" data-message="Oui, je passe le 31 avec toi ❤️">Envoyer mon oui à Lucas</button>
+        <p class="note" role="status"></p>
+        <button class="lien" type="button" data-relire>Relire les lettres</button>
+        <button class="lien" type="button" data-debut>Tout revoir depuis le début</button>
+      </div>
+    </section>
+
+    <!-- Ce qui s'affiche après « On en parle » -->
+    <section class="titre fin" id="fin-parler" hidden>
+      <h1 tabindex="-1">Pour Kim</h1>
+      <p>Pas de souci. <span class="nb">Écris-moi</span> quand tu veux, on en parle tous les deux.</p>
+      <div class="actions">
+        <button class="bouton" type="button" data-message="J’ai lu tes lettres. On en parle ?">Écrire à Lucas</button>
+        <p class="note" role="status"></p>
+        <button class="lien" type="button" data-relire>Relire les lettres</button>
+        <button class="lien" type="button" data-debut>Tout revoir depuis le début</button>
+      </div>
+    </section>
+
+    <ol class="etages">
+      <li style="--m:-21;--w:0"><button type="button" data-n="1"><svg aria-hidden="true"><use href="#env"/></svg><span><b>Le parvis</b> <small></small></span></button></li>
+      <li style="--m:58;--w:38"><button type="button" data-n="2"><svg aria-hidden="true"><use href="#env"/></svg><span><b>1<sup>er</sup> étage</b> <small></small></span></button></li>
+      <li style="--m:116;--w:22"><button type="button" data-n="3"><svg aria-hidden="true"><use href="#env"/></svg><span><b>2<sup>e</sup> étage</b> <small></small></span></button></li>
+      <li style="--m:196;--w:10"><button type="button" data-n="4"><svg aria-hidden="true"><use href="#env"/></svg><span><b>L’ascenseur</b> <small></small></span></button></li>
+      <li style="--m:275;--w:9"><button type="button" data-n="5"><svg aria-hidden="true"><use href="#env"/></svg><span><b>Le sommet</b> <small></small></span></button></li>
+    </ol>
+    <p id="annonce" role="status"></p>
+    <button class="lien titre" id="retour" type="button">Revenir à la fin</button>
+  </div>
+</main>
+
+<dialog id="boite">
+  <div class="barre"><button id="fermer" type="button">Fermer</button></div>
+  <div id="pli" aria-hidden="true">
+    <div class="fond"></div><div class="pli-bas"></div><div class="poche"></div><div class="pli-bas"></div>
+    <div id="rabat"></div>
+    <div id="sceau"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="cire" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#d8434d"/><stop offset=".5" stop-color="#b01f2b"/><stop offset="1" stop-color="#7d1019"/></radialGradient></defs><path d="M94.1 44.7Q95.1 50.0 94.1 55.3Q93.1 60.6 91.9 66.0Q90.6 71.3 87.0 75.5Q83.4 79.6 79.3 83.0Q75.1 86.4 70.7 89.7Q66.3 92.9 61.0 95.4Q55.8 98.0 50.0 97.7Q44.2 97.4 38.7 96.0Q33.1 94.5 28.8 90.8Q24.4 87.0 19.8 83.9Q15.2 80.8 12.5 75.9Q9.9 71.0 8.2 65.9Q6.5 60.7 6.0 55.4Q5.6 50.0 5.9 44.6Q6.3 39.2 6.7 33.4Q7.1 27.5 10.6 22.9Q14.1 18.2 18.5 14.4Q22.8 10.6 27.9 8.0Q33.1 5.3 38.8 5.4Q44.6 5.5 50.0 5.2Q55.5 4.9 61.1 5.5Q66.7 6.1 71.8 8.5Q77.0 10.9 81.5 14.5Q86.0 18.1 89.3 22.9Q92.7 27.6 92.9 33.5Q93.1 39.4 94.1 44.7Z" fill="url(#cire)"/><circle cx="50" cy="50" r="34" fill="#a81b27" stroke="#7d1019" stroke-width="1.6"/><path d="M18 45a33 33 0 0 1 58-16" fill="none" stroke="#f08a90" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><g transform="translate(33.5 65) scale(.052 -.052)"><path d="M310 -246Q310 -168 312 -98Q315 -28 324 52Q321 82 317 118Q313 153 304 188Q296 222 282 251Q267 280 244 296Q198 241 168 196Q139 150 120 116Q102 81 91 58Q80 36 71 27Q62 18 52 24Q42 30 26 52Q44 81 72 128Q100 174 134 231Q167 288 204 352Q241 415 278 476Q314 538 347 594Q380 650 406 692Q415 696 420 696Q426 696 428 694Q431 692 432 690Q432 687 432 686Q432 659 418 621Q405 583 386 544Q366 504 346 470Q325 435 310 416Q340 423 374 442Q409 461 444 485Q478 509 512 536Q545 563 574 585Q604 607 628 622Q652 636 668 636Q673 636 678 631Q683 626 687 618Q691 611 694 604Q696 596 696 592Q679 592 650 574Q621 557 574 524Q527 491 460 444Q392 398 299 341Q310 326 324 305Q337 284 348 261Q360 238 368 214Q376 190 376 169Q381 67 373 -34Q365 -135 362 -232Q403 -241 420 -252Q436 -262 435 -270Q434 -279 420 -284Q405 -289 386 -288Q366 -286 345 -276Q324 -267 310 -246Z" transform="translate(14 -16)" fill="#6d0c14" stroke="#6d0c14" stroke-width="26"/><path d="M310 -246Q310 -168 312 -98Q315 -28 324 52Q321 82 317 118Q313 153 304 188Q296 222 282 251Q267 280 244 296Q198 241 168 196Q139 150 120 116Q102 81 91 58Q80 36 71 27Q62 18 52 24Q42 30 26 52Q44 81 72 128Q100 174 134 231Q167 288 204 352Q241 415 278 476Q314 538 347 594Q380 650 406 692Q415 696 420 696Q426 696 428 694Q431 692 432 690Q432 687 432 686Q432 659 418 621Q405 583 386 544Q366 504 346 470Q325 435 310 416Q340 423 374 442Q409 461 444 485Q478 509 512 536Q545 563 574 585Q604 607 628 622Q652 636 668 636Q673 636 678 631Q683 626 687 618Q691 611 694 604Q696 596 696 592Q679 592 650 574Q621 557 574 524Q527 491 460 444Q392 398 299 341Q310 326 324 305Q337 284 348 261Q360 238 368 214Q376 190 376 169Q381 67 373 -34Q365 -135 362 -232Q403 -241 420 -252Q436 -262 435 -270Q434 -279 420 -284Q405 -289 386 -288Q366 -286 345 -276Q324 -267 310 -246Z" fill="#f6b9bb" stroke="#f6b9bb" stroke-width="22"/></g></svg></div>
+  </div>
+
+  <!-- ============================================================
+       LES CINQ LETTRES : change les textes ici, rien d'autre.
+       ============================================================ -->
+
+  <article class="feuille" id="lettre-1" hidden>
+    <p class="lieu">Le parvis</p>
+    <h2 tabindex="-1">Joyeux Noël, Kim</h2>
+    <p>Un message, ça se lit en deux secondes. Et toi, tu mérites plus que deux secondes. Alors je t’ai écrit cinq lettres, une par étage.</p>
+    <figure class="tirage"><span class="photo"><img data-src="media/parvis.jpg" width="1080" height="1439" alt="Kim et Lucas côte à côte sous les arches illuminées de la tour Eiffel, à la tombée du jour"></span><figcaption>Le soir de notre premier date.</figcaption></figure>
+    <p>Toi, moi, et toute la tour Eiffel au-dessus de nous.</p>
+    <p>On remonte&nbsp;?</p>
+    <p class="signe">Lucas</p>
+    <div class="suite"><button class="bouton" type="button" data-monter>Monter au 1er étage</button></div>
+  </article>
+
+  <article class="feuille" id="lettre-2" hidden>
+    <p class="lieu">1<sup>er</sup> étage</p>
+    <h2 tabindex="-1">Ce que j’aime chez toi</h2>
+    <figure class="tirage"><span class="photo"><img data-src="media/selfie.jpg" width="1080" height="1350" alt="Selfie de Kim et Lucas, joue contre joue, avec la tour Eiffel allumée derrière eux"></span></figure>
+    <p>Ton sourire. Regarde cette photo&nbsp;: il prend toute la place, et la tour Eiffel passe derrière.</p>
+    <p>Ta façon de jouer avec la caméra. Un bisou, un profil, et d’un coup tu souris pour de vrai.</p>
+    <p>Et la tête que je fais quand je suis à côté de toi. Ça se voit, non&nbsp;?</p>
+    <p class="signe">Lucas</p>
+    <div class="suite"><button class="bouton" type="button" data-monter>Monter au 2e étage</button></div>
+  </article>
+
+  <article class="feuille" id="lettre-3" hidden>
+    <p class="lieu">2<sup>e</sup> étage</p>
+    <h2 tabindex="-1">19&nbsp;h&nbsp;06</h2>
+    <p>Samedi 26 septembre. On est au deuxième étage, et il y a tout Paris derrière nous.</p>
+    <figure class="tirage large"><button class="photo" id="cadre-video" type="button" aria-label="Vidéo : Kim et Lucas se regardent. Lire ou mettre en pause"><video id="regard" data-src="media/regard.mp4" poster="media/regard.jpg" width="1280" height="720" muted loop playsinline preload="none"></video><span id="lecture" hidden>Lire la vidéo</span></button><figcaption>Regarde bien.</figcaption></figure>
+    <p>À un moment, nos regards se croisent. Toi, tu te retournes vers la caméra. Moi, je continue de te regarder.</p>
+    <p>C’est mon moment préféré. Et cette journée, c’est l’une des plus belles de ma vie.</p>
+    <p class="signe">Lucas</p>
+    <div class="suite"><button class="bouton" type="button" data-monter>Prendre l’ascenseur</button></div>
+  </article>
+
+  <article class="feuille" id="lettre-4" hidden>
+    <p class="lieu">L’ascenseur</p>
+    <h2 tabindex="-1">Un cœur pour toi</h2>
+    <p>Du deuxième étage au sommet, on prend l’ascenseur. Ça monte vite et ça fait un truc dans le ventre. Un peu comme quand je te vois.</p>
+    <div class="duo">
+      <figure class="tirage"><span class="photo"><img data-src="media/coeur-1.jpg" width="760" height="1013" alt="Lucas souriant, les mains en demi-cœurs contre ses joues, devant une piscine éclairée en vert"></span><figcaption>Un pour toi.</figcaption></figure>
+      <figure class="tirage"><span class="photo"><img data-src="media/coeur-2.jpg" width="760" height="1013" alt="Lucas formant un cœur avec ses mains devant son visage"></span><figcaption>Et un autre.</figcaption></figure>
+    </div>
+    <p>Le deuxième est un peu flou. Je l’ai fait trop vite, mais il est vrai.</p>
+    <p class="signe">Lucas</p>
+    <div class="suite"><button class="bouton" type="button" data-monter>Monter au sommet</button></div>
+  </article>
+
+  <article class="feuille" id="lettre-5" hidden>
+    <p class="lieu">Le sommet</p>
+    <h2 tabindex="-1">Ma question</h2>
+    <p>Kim,</p>
+    <p>Le 31 décembre, je voudrais t’emmener en date. Rien que toi et moi.</p>
+    <p>Je veux finir l’année à côté de toi, et commencer la nouvelle au même endroit.</p>
+    <p class="question">Est-ce que tu acceptes&nbsp;?</p>
+    <p class="signe">Lucas</p>
+    <div class="suite"><button class="bouton" type="button" data-reponse="oui">Oui, j’accepte</button><button class="bouton clair" type="button" data-reponse="parler">On en parle</button></div>
+  </article>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
