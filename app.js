@@ -231,7 +231,7 @@
       return;
     }
     if (/Android|iPhone|iPad/i.test(navigator.userAgent)) { location.href = "sms:?&body=" + encodeURIComponent(text); return; }
-    try { await navigator.clipboard.writeText(text); note.textContent = "Message copié. Colle-le dans ta conversation avec Lucas."; }
+    try { await navigator.clipboard.writeText(text); note.textContent = "Message copié. Colle-le dans ta conversation avec Melvin."; }
     catch { note.textContent = `Écris-lui : « ${text} »`; }
   }));
   $$("[data-relire]").forEach(b => b.addEventListener("click", () => {
