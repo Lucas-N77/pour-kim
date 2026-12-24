@@ -109,7 +109,8 @@ body[data-lecture] :is(.titre, .etages, #annonce) { opacity: 0; transition: opac
 .titre.fin .note { font-size: 16px; } .fin .note:empty { display: none; }
 .actions { display: grid; justify-items: start; gap: 6px; margin-top: 18px; }
 body[data-vue="lettres"] .fin .actions, body[data-vue="lettres"] .fin p { display: none; }
-#retour { display: none; }
+#retour { display: none; position: absolute; left: var(--bord); top: calc(max(18px, env(safe-area-inset-top)) + clamp(46px, 13.2vw, 88px) * 1.25 + 2px); min-height: 38px; padding: 4px 0; }
+body[data-lecture] #retour { visibility: hidden; }
 body[data-vue="lettres"]:not([data-rep=""]) #retour { display: inline-block; }
 .bouton { min-height: 52px; padding: 10px 20px; border: 0; border-radius: 6px; background: var(--vert); color: #fff; font-weight: 700; font-size: 18px; line-height: 1.2; cursor: pointer; text-align: center;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .22) inset, 0 2px 6px rgba(8, 20, 50, .28); transition: background-color .15s, transform .15s; }
@@ -198,6 +199,7 @@ body[data-vue="lettres"]:not([data-rep=""]) #retour { display: inline-block; }
 
 @media (min-width: 700px) {
   :root { --bord: 28px; }
+  #retour { top: calc(34px + clamp(46px, 13.2vw, 88px) * 1.25 + 2px); }
   .titre { top: 34px; width: 420px; } .titre p { max-width: none; } .titre.fin p { max-width: 26ch; }
   .etages b { font-size: 21px; } .etages small { font-size: 17px; } .etages svg { width: 54px; height: 40px; }
   .feuille { --marge: 96px; padding-right: 44px; font-size: 27px; }
