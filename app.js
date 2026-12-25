@@ -329,7 +329,7 @@
   });
   $("#copier").addEventListener("click", copier);
   $("#changer").addEventListener("click", () => ouvrir(boutons[3]));
-  $("#relire").addEventListener("click", () => { document.body.dataset.vue = "lettres"; boutons[0].focus({ preventScroll: true }); });
+  $("#relire").addEventListener("click", () => { document.body.dataset.vue = "lettres"; setTimeout(() => boutons[0].focus({ preventScroll: true }), 80); });
   $("#retour").addEventListener("click", () => { document.body.dataset.vue = "fin"; });
   $("#debut").addEventListener("click", () => {
     etat = { lu: 0, fini: false, cadeau: "", q: {}, mot: "", numero: etat.numero }; garder();
