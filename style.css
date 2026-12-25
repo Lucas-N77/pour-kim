@@ -175,6 +175,13 @@ body[data-vue="lettres"][data-fini="oui"] .retours { display: flex; }
 .paquets:not(:has(:checked)) .cadeau svg { animation: remuer 3.6s 1.4s infinite; } .paquets:not(:has(:checked)) .cadeau:nth-child(2) svg { animation-delay: 3.2s; }
 @keyframes remuer { 0%, 22%, 100% { transform: none } 5% { transform: rotate(-3deg) } 10% { transform: rotate(3deg) } 15% { transform: rotate(-2deg) } }
 
+/* le cœur au feutre rouge : il se dessine à l'ouverture de la lettre, puis bat doucement */
+.coeur-encre { display: inline-block; width: 41px; height: 39px; margin: -11px 0 -9px 3px; vertical-align: -3px; overflow: visible; transform-origin: 50% 55%; animation: battre 2.8s 3.4s infinite; }
+.coeur-encre path { stroke: var(--cire); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 140; fill: var(--cire); fill-opacity: .85; animation: tracer .9s 1.9s cubic-bezier(.45, .1, .3, 1) backwards, remplir .4s 2.65s backwards; }
+@keyframes tracer { from { stroke-dashoffset: 140 } }
+@keyframes remplir { from { fill-opacity: 0 } }
+@keyframes battre { 0%, 36%, 100% { transform: none } 9% { transform: scale(1.13) } 18% { transform: none } 27% { transform: scale(1.09) } }
+
 /* les questions : on coche comme sur une feuille d'école */
 .question { padding-bottom: 16px !important; }
 .question label { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
