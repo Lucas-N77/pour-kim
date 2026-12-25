@@ -234,7 +234,6 @@ body[data-vue="lettres"][data-fini="oui"] .retours { display: flex; }
 @media (min-aspect-ratio: 1/1) {
   .film { --milieu: 50%; --haut-image: min(100vh, 56.25vw); font-size: clamp(28px, 4.4vw, 52px); }
   #film-2 { object-fit: contain; }
-  [data-actif="1"] .ecran::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .72)); }
   .sous-titres { top: auto; bottom: max(7vh, 24px); } .sous-titres p { bottom: 0; }
   [data-actif="2"] .sous-titres { font-size: clamp(26px, 5.6vh, 44px); left: 50%; right: auto; width: min(56.25vh, 90vw); transform: translateX(-50%); padding: 0 14px; }
   [data-actif="2"] .sous-titres p { padding: 0 16px; }
