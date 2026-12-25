@@ -160,12 +160,20 @@
   }));
   mot.value = etat.mot;
   mot.addEventListener("input", () => { etat.mot = mot.value; garder(); });
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  // Sur iPhone, clavier ouvert, un appui peut être lu à côté : il ferme d'abord le clavier et ne coche rien
+  if (ios) {
+    const page = $("#lettre-4"); let attente = 0;
+    mot.addEventListener("focus", () => { clearTimeout(attente); page.classList.add("ecrit"); });
+    mot.addEventListener("blur", () => { attente = setTimeout(() => page.classList.remove("ecrit"), 450); });
+    page.addEventListener("pointerup", e => { if (!e.target.closest("#mot, .mot")) mot.blur(); });
+  }
 
   /* ------------------------------------------------------------------ */
   /* Ouvrir et fermer une lettre                                         */
   /* ------------------------------------------------------------------ */
   const boite = $("#boite"), pli = $("#pli"), rabat = $("#rabat"), sceau = $("#sceau");
-  let courant = 0, occupe = false;
+  let courant = 0, occupe = false, hauteur = 0;
   const feuille = n => $("#lettre-" + n);
 
   /* Le film : un carton, la tour Eiffel, la voiture, puis les derniers mots */
@@ -238,7 +246,9 @@
     const page = feuille(n);
     preparer(n);
     if (n === 3) film.dataset.phase = "noir";
-    document.body.dataset.lecture = ""; boite.showModal(); boite.scrollTop = 0;
+    // la lettre 4 défile avec la page (voir style.css) : on garde le décor en place derrière
+    hauteur = scrollY; document.body.style.setProperty("--haut", -hauteur + "px");
+    document.body.dataset.lecture = n; boite.showModal(); boite.scrollTop = 0; if (n === 4) scrollTo(0, 0);
     if (!calme) {
       pli.style.display = "block";
       page.style.opacity = 0;
@@ -265,9 +275,9 @@
     if (occupe || !boite.open) return false;
     occupe = true;
     const n = courant, nouvelle = lue && n > etat.lu;
-    arreter();
+    arreter(); mot.blur();
     if (!calme) await feuille(n).animate([{ transform: "none", opacity: 1 }, { transform: "translateY(6vh)", opacity: 0 }], { duration: 240, easing: "ease-in" }).finished;
-    boite.close(); delete document.body.dataset.lecture;
+    boite.close(); delete document.body.dataset.lecture; if (n === 4) scrollTo(0, hauteur);
     if (nouvelle) {
       if (!calme) await pause(220);
       etat.lu = n; garder(); maj();
@@ -295,7 +305,13 @@
   /* ------------------------------------------------------------------ */
   /* Ses réponses : on vérifie, puis on prépare le message               */
   /* ------------------------------------------------------------------ */
+  // ce qui part, c'est toujours ce qui est coché à l'écran
+  function relever() {
+    questions.forEach(f => { const c = $("input:checked", f); if (c) etat.q = { ...etat.q, [f.id]: c.value }; });
+    etat.mot = mot.value; garder();
+  }
   $("#valider").addEventListener("click", async () => {
+    relever();
     const vides = questions.filter(f => !etat.q[f.id]);
     questions.forEach(f => f.classList.toggle("manque", vides.includes(f)));
     if (vides.length) {
@@ -318,12 +334,13 @@
     l.push("", "Kim");
     return l.join("\n");
   }
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
   async function copier() {
+    relever();
     try { await navigator.clipboard.writeText(message()); dit($("#note"), "Message copié. Colle-le dans ta conversation avec Melvin."); }
     catch { dit($("#note"), "Impossible de copier ici. Appuie sur « Envoyer mes réponses »."); }
   }
   $("#envoyer").addEventListener("click", () => {
+    relever();
     if (ios || /Android/i.test(navigator.userAgent)) location.href = `sms:${etat.numero}${ios ? "&" : "?"}body=${encodeURIComponent(message())}`;
     else copier();
   });

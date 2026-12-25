@@ -45,7 +45,7 @@ body:is([data-etape="4"], [data-etape="5"]) { --texte: #fff; --neige-sol: #1f356
 #ciel-anime { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
 /* ---------- la scène ---------- */
-.scene { position: relative; z-index: 2; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
+.scene { position: relative; z-index: 2; height: 100vh; height: 100dvh; min-height: 540px; overflow: hidden; }
 .paris { position: absolute; left: 0; right: 0; bottom: calc(var(--sol) - 1px); width: 100%; height: 92px; }
 .paris path { fill: var(--toits); transition: fill 1.8s; }
 .paris .blanc { fill: #fff; opacity: .7; }
@@ -119,6 +119,12 @@ body[data-vue="lettres"][data-fini="oui"] .retours { display: flex; }
 /* ---------- l'enveloppe ---------- */
 #boite { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden auto; overscroll-behavior: contain; color: var(--encre); }
 #boite::backdrop { background: rgba(9, 20, 48, .62); }
+#boite, #boite button, #boite label { touch-action: manipulation; }  /* pas de zoom en touchant deux fois */
+/* La lettre des questions défile avec la page, pas dans une boîte fixe. Sur iPhone, dans une boîte
+   fixe plein écran, le doigt est lu à côté dès que le clavier s'est ouvert : une autre case se coche. */
+body[data-lecture="4"] #boite { position: absolute; inset: 0 0 auto; height: auto; min-height: 100%; overflow: visible; }
+body[data-lecture="4"] .scene { position: fixed; top: var(--haut, 0px); left: 0; right: 0; }
+html:has(body[data-lecture="4"]) { overscroll-behavior-y: contain; }
 #pli { display: none; position: fixed; left: 50%; top: 50%; width: min(78vw, 340px); aspect-ratio: 3 / 2.1; margin: calc(min(78vw, 340px) * -.35) 0 0 calc(min(78vw, 340px) * -.5); perspective: 900px; }
 #pli > * { position: absolute; inset: 0; }
 .fond { background: #084f36; border-radius: 5px; box-shadow: 0 18px 40px rgba(4, 12, 34, .45); }
@@ -187,12 +193,18 @@ body[data-vue="lettres"][data-fini="oui"] .retours { display: flex; }
 .question label { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .question svg { flex: none; width: 30px; height: 30px; margin-top: 2px; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .case { stroke: var(--encre); stroke-width: 1.9; }
-.coche { stroke: var(--cire); stroke-width: 2.6; stroke-dasharray: 80; stroke-dashoffset: 80; fill: rgba(173, 29, 42, 0); transition: stroke-dashoffset .45s, fill .3s .3s; }
-.question :checked ~ svg .coche { stroke-dashoffset: 0; fill: rgba(173, 29, 42, .85); }
+.coche { stroke: var(--cire); stroke-width: 2.6; stroke-dasharray: 80; stroke-dashoffset: 80; fill: rgba(173, 29, 42, 0); }
+.question :checked ~ svg .coche { stroke-dashoffset: 0; fill: rgba(173, 29, 42, .85); transition: stroke-dashoffset .4s, fill .25s .25s; }  /* l'ancien cœur, lui, disparaît aussitôt */
+.question { transition: opacity .25s; } .ecrit .question { opacity: .5; } .ecrit .question label { pointer-events: none; }
 .question label:has(:focus-visible) { outline: 3px solid var(--or); outline-offset: 0; border-radius: 4px; }
 .question.manque .case { stroke: var(--cire); stroke-width: 2.6; }
 .mot { display: block; }
-#mot { display: block; width: 100%; height: 96px; margin: 0 0 32px; padding: 0 4px; border: 0; border-left: 2px solid var(--encre); border-radius: 0; background: rgba(27, 43, 102, .05); font: inherit; word-spacing: inherit; color: inherit; resize: none; }
+/* son petit mot : un billet rose, ligné comme la feuille, avec un cœur collé au coin */
+.billet { position: relative; margin: 4px 0 44px; }
+#mot { display: block; width: 100%; height: 112px; margin: 0; padding: 8px 12px; border: 0; border-radius: 8px; font: inherit; word-spacing: inherit; color: inherit; caret-color: #d6336c; resize: none; -webkit-appearance: none; appearance: none;
+  background: linear-gradient(rgba(214, 51, 108, .24) 1px, transparent 1px) 0 28px / 100% 32px, linear-gradient(#ffd9e5, #ffc4d6); box-shadow: 0 0 0 1px #f6a9c1, 0 5px 14px rgba(190, 40, 95, .2); }
+#mot:focus-visible { outline: 3px solid #e8588a; outline-offset: 2px; border-radius: 8px; }
+.billet svg { position: absolute; right: -9px; bottom: -19px; width: 42px; height: 40px; overflow: visible; transform: rotate(12deg); pointer-events: none; fill: #e8588a; stroke: #fff; stroke-width: 2.600; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(150, 20, 70, .35)); }
 .suite { display: flex; flex-wrap: wrap; gap: 12px; }
 .suite .bouton { font-family: "Alegreya Sans", "Gill Sans", sans-serif; }
 .bouton.clair { background: #fff; color: var(--marine); box-shadow: 0 0 0 1.5px var(--marine) inset; }
